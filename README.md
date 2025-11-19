@@ -7,20 +7,27 @@ This project aims to detect deepfake videos using **MobileNetV2** as the backbon
 
 ## Project Structure
 DeepFake-Detection/
+
 │
-├── data/ # Celeb-DF-v2
-│ ├── Celeb-real
-│ ├── Celeb-synthesis
-│ 
-│
+
+├── data/ # Celeb-DF-v2 ├── Celeb-real
+
+│                       ├── Celeb-synthesis
+
 ├── src ├── data
-        │
+
         ├── model_MobileNetV2/ # Model architecture, training and checkpoint scripts
-        │
-        ├──preprocessing/ # Scripts for frame extraction, resizing, augmentation
-        │
+
+        
+        ├──preprocessing/ # Scripts for frame extraction, resizing
+
+        
         ├──evaluation/
+
+        
         └── README.md
+
+        
         └── venv
 
 # Main libraries used:
