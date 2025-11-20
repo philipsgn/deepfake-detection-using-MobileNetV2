@@ -12,23 +12,23 @@ DeepFake-Detection/
 
 ├── data/ # Celeb-DF-v2 ├── Celeb-real
 
-│                       ├── Celeb-synthesis
+                           ├── Celeb-synthesis
 
 ├── src ├── data
 
-        ├── model_MobileNetV2/ # Model architecture, training and checkpoint scripts
+                ├── model_MobileNetV2/ # Model architecture, training and checkpoint scripts
 
         
-        ├──preprocessing/ # Scripts for frame extraction, resizing
+                ├──preprocessing/ # Scripts for frame extraction, resizing
 
         
-        ├──evaluation/
+                ├──evaluation/
 
         
-        └── README.md
+                └── README.md
 
         
-        └── venv
+                └── venv
 
 # Main libraries used:
 
@@ -84,7 +84,7 @@ DeepFake-Detection/
 
 - Data split: Train / Validation / Test
 
-- Class imbalance handled with:
+- Class imbalance data
 
 - Class weights or resampling
 
