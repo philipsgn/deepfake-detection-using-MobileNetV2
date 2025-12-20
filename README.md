@@ -1,112 +1,77 @@
-# DeepFake Detection using MobileNetV2
+#  DeepFake Detection using MobileNetV2
 
-## Overview
-This project aims to detect deepfake videos using **MobileNetV2** as the backbone model. The dataset used is **Celeb-DF v2**, and the pipeline includes frame extraction, preprocessing, model training, and evaluation.
+##  Overview
+This project focuses on detecting deepfake videos using **MobileNetV2** as the backbone model.  
+The **Celeb-DF v2** dataset is used, and the pipeline includes frame extraction, preprocessing, model training, and evaluation.
 
 ---
 
-## Project Structure
-DeepFake-Detection/
+## Main Libraries Used
+- TensorFlow / Keras  
+- ONNX Runtime  
+- OpenCV  
+- NumPy, Pandas  
+- Scikit-learn  
+- Matplotlib, Seaborn  
+- tqdm  
 
-│
+---
 
-├── data/ # Celeb-DF-v2 ├── Celeb-real
+##  Dataset
+- **Celeb-DF v2**: A high-quality deepfake video dataset.
+- Videos are converted into frames for training.
+- Face/frame extraction is performed using **ONNX models**.
 
-                           ├── Celeb-synthesis
+---
 
-├── src ├── data
+## Preprocessing
+- Extract frames from videos
+- Resize frames to **(160 × 160)** for MobileNetV2
+- Normalize pixel values
+- Handle class imbalance using **resampling** or **class weights**
+- Data augmentation using `ImageDataGenerator`
 
-                ├── model_MobileNetV2/ # Model architecture, training and checkpoint scripts
+---
 
-        
-                ├──preprocessing/ # Scripts for frame extraction, resizing
+##  Model Architecture
+- **Base Model**: MobileNetV2 (pretrained on ImageNet)
+- **Custom Top Layers**:
+  - GlobalAveragePooling2D
+  - Dense layers with BatchNormalization and Dropout
+- **Output Layer**:
+  - 1 neuron (Binary Classification: Real vs Fake)
 
-        
-                ├──evaluation/
-
-        
-                └── README.md
-
-        
-                └── venv
-
-# Main libraries used:
-
-- tensorflow / keras
-
-- onnxruntime
-
-- opencv-python
-
-- numpy, pandas
-
-- scikit-learn
-
-- matplotlib, seaborn
-
-- tqdm
-
-# Dataset
-
-- Celeb-DF v2: High-quality deepfake dataset.
-
-- Frame extraction is done using ONNX models.
-
-- Preprocessing steps:
-
-- Resize frames to (160, 160) for MobileNetV2.
-
-- Normalize pixel values.
-
-- Balance classes using resampling
-
-
-# Model Architecture
-
-- Base model: MobileNetV2 (pretrained on ImageNet)
-
-- Custom top layers:
-
-- GlobalAveragePooling2D
-
-- Dense layers with BatchNormalization and Dropout
-
-- Final output: 1 neuron (binary classification)
-
+**Training Configuration**:
 - Optimizer: Adam
+- Loss Function: Binary Crossentropy
+- Regularization: L2 Weight Decay
 
-- Loss: Binary Crossentropy
+---
 
-- : L2 weight decay
+##  Training
+- Dataset split into **Train / Validation / Test**
+- Techniques for handling class imbalance:
+  - Class weights
+  - Resampling
+- Callbacks:
+  - ModelCheckpoint
+  - EarlyStopping
+  - ReduceLROnPlateau
 
+---
 
-# Training
-
-- Data split: Train / Validation / Test
-
-- Class imbalance data
-
-- Class weights or resampling
-
-# Callbacks:
-
-- ModelCheckpoint
-
-- EarlyStopping
-
-- ReduceLROnPlateau
-
-- Data augmentation using ImageDataGenerator.
-
-
-# Evaluation
-
-* Metrics:
-
-- Accuracy, F1-score
-
+##  Evaluation
+Evaluation is performed using:
+- Accuracy
+- F1-score
 - ROC-AUC
+- Confusion Matrix visualization
+- ROC Curve plotting
 
-- Confusion matrix visualization
+---
 
-- ROC curves
+##  Conclusion
+This project demonstrates an end-to-end deepfake detection pipeline using a lightweight CNN model, from data preprocessing and training to comprehensive evaluation.
+
+
+
